@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: skanpage\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-08-26 00:53+0000\n"
-"PO-Revision-Date: 2026-09-09 16:16+0200\n"
+"PO-Revision-Date: 2026-11-29 11:52+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -496,12 +496,12 @@ msgstr "Да се отхвърлят ли всички документи?"
 #: qml/MainWindow.qml:97
 #, kde-format
 msgid "Save All"
-msgstr "Запис на всички"
+msgstr "Запазване на всички"
 
 #: qml/MainWindow.qml:106
 #, kde-format
 msgid "Save All As"
-msgstr "Запис на всички като"
+msgstr "Запазване на всички като"
 
 #: qml/MainWindow.qml:119
 #, kde-format
