@@ -40,12 +40,15 @@ Kirigami.Dialog {
             level: 1
         }
 
-        Kirigami.FormLayout {
-            implicitWidth: Kirigami.Units.gridUnit * 30
-
+        RowLayout {
+            Layout.alignment: Qt.AlignCenter
+            Label {
+                id: titleFieldLabel
+                text: i18nc("@label", "Title:")
+            }
             TextField {
-                Kirigami.FormData.label: i18nc("@label", "Title:")
-                text: skanpage.documentModel.name !== i18n("New document") ? skanpage.documentModel.name : skanpage.nameTemplate.parseSamples(skanpage.configuration.nameTemplate)
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 30 - titleFieldLabel.implicitWidth
+                text: skanpage.documentModel.name !== skanpage.documentModel.defaultName ? skanpage.documentModel.name : skanpage.nameTemplate.parseSamples(skanpage.configuration.nameTemplate)
                 onTextChanged: fileTitle = text
             }
         }
