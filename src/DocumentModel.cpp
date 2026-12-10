@@ -43,22 +43,14 @@ QDebug operator<<(QDebug d, const PreviewPageProperties &pageProperties)
 class DocumentModelPrivate
 {
 public:
-    explicit DocumentModelPrivate();
-
     SkanpageUtils::DocumentPages m_pages;
     QList<PreviewPageProperties> m_details;
     QList<QUrl> m_fileUrls;
     bool m_changed = false;
     int m_activePageIndex = -1;
     int m_idCounter = 0;
-    const QString m_defaultFileName;
     QSet<int> m_nonSavedPages;
 };
-
-DocumentModelPrivate::DocumentModelPrivate()
-    : m_defaultFileName(i18n("New document"))
-{
-}
 
 DocumentModel::DocumentModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -73,7 +65,7 @@ DocumentModel::~DocumentModel()
 QString DocumentModel::name() const
 {
     if (d->m_fileUrls.isEmpty()) {
-        return i18n("New document");
+        return defaultName();
     }
     if (d->m_fileUrls.count() > 1) {
         return i18nc("for file names, indicates a range: from file0000.png to file0014.png",
@@ -84,12 +76,10 @@ QString DocumentModel::name() const
     return d->m_fileUrls.first().fileName();
 }
 
-QString DocumentModel::fileName() const
+QString DocumentModel::defaultName() const
 {
-    if (d->m_fileUrls.isEmpty() || d->m_fileUrls.count() > 1) {
-        return QString(i18n("New document") + QStringLiteral(".pdf"));
-    }
-    return d->m_fileUrls.first().fileName();
+    // File suffix is omitted for the default name
+    return i18nc("@item default document name", "New document");
 }
 
 bool DocumentModel::changed() const
@@ -418,11 +408,12 @@ void DocumentModel::clearData()
     d->m_pages.clear();
     d->m_details.clear();
     d->m_activePageIndex = -1;
+    const bool nameChange = defaultName() != name();
+    d->m_fileUrls.clear();
     endResetModel();
     Q_EMIT countChanged();
 
-    if (!d->m_fileUrls.isEmpty() && d->m_defaultFileName != d->m_fileUrls.first().fileName()) {
-        d->m_fileUrls.first() = QUrl::fromLocalFile(d->m_defaultFileName);
+    if (nameChange) {
         Q_EMIT nameChanged();
     }
     if (d->m_changed) {
