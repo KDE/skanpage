@@ -501,13 +501,9 @@ ApplicationWindow {
 
     SettingsWindow {
         id: settingsWindow
-        height: 300
-        width: 500
-
         KConfig.WindowStateSaver {
             configGroupName: "SettingsWindow"
         }
-
     }
 
     Component.onCompleted: {
