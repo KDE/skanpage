@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: skanpage\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-08-26 00:53+0000\n"
-"PO-Revision-Date: 2026-12-13 10:32+0200\n"
+"PO-Revision-Date: 2026-12-16 10:15+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -552,12 +552,12 @@ msgstr "Par „Skanpage“"
 #: qml/MainWindow.qml:225
 #, kde-format
 msgid "Configure Skanpage…"
-msgstr "Konfigurēt „Skanpage“..."
+msgstr "Konfigurēt „Skanpage“…"
 
 #: qml/MainWindow.qml:233
 #, kde-format
 msgid "Configure Keyboard Shortcuts…"
-msgstr "Konfigurēt tastatūras saīsnes..."
+msgstr "Konfigurēt tastatūras saīsnes…"
 
 #: qml/MainWindow.qml:241
 #, kde-format
