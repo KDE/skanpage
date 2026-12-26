@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: skanpage\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-08-26 00:53+0000\n"
-"PO-Revision-Date: 2026-12-16 10:15+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -128,7 +128,7 @@ msgstr "Skanpage"
 #: main.cpp:65
 #, kde-format
 msgid "Multi-page scanning application by KDE."
-msgstr "KDE skenēšanas programma vairāku lapu dokumentiem."
+msgstr "KDE skenēšanas lietotne vairāku lapu dokumentiem."
 
 #: main.cpp:67
 #, kde-format
