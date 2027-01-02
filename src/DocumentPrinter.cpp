@@ -19,7 +19,6 @@
 
 DocumentPrinter::DocumentPrinter(QObject *parent)
     : QObject(parent)
-    , m_printer(std::make_unique<QPrinter>())
 {
 }
 
@@ -36,6 +35,10 @@ void DocumentPrinter::printDocument(const SkanpageUtils::DocumentPages &document
     if (m_future.isRunning()) {
         Q_EMIT showUserMessage(SkanpageUtils::ErrorMessage, i18n("Previous printing operation still in progress."));
         return;
+    }
+
+    if (!m_printer) {
+        m_printer = std::make_unique<QPrinter>();
     }
 
     QPrintDialog printDialog(m_printer.get());
